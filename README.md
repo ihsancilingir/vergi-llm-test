@@ -135,6 +135,22 @@ openai: gpt-4o, gemini: gemini-2.5-pro); yeni sürümler çıktıkça
    eklendiğinde altın standart, yazarın JavaScript vergi hesaplama
    kütüphanesinden üretilmelidir (elle etiketleme hatasını sıfırlar).
 
+## Makale 1 (revize): örnek hesapları ve duyarlılık analizi
+
+`analiz/duyarlilik.py`, revize Makale 1'in Bölüm 4'teki çalışılmış örneklerini
+(Çizelge-5 KDV istisnası, Çizelge-6 yeniden değerleme, 4.5 makine örneği ve Ω,
+4.6 Anayasa Mahkemesi örneği) yeniden hesaplar ve Bölüm 6.3'teki analizleri üretir:
+baskınlık (ağırlıktan bağımsız sıralamalar), uzman uyuşmazlığı Monte Carlo'su
+(1/3/5 puanlayıcı, Δ = 0,25/0,5/1,0; Çizelge-11), β ağırlık duyarlılığı (±%50),
+Ω için Dirichlet duyarlılığı ve λ kırılma noktası. API anahtarı gerektirmez.
+
+```bash
+python analiz/duyarlilik.py   # sonuç: analiz/duyarlilik_sonuc.json
+```
+
+Tohum sabittir (20261214) ve 20.000 çekiliş kullanılır; makaledeki bütün sayılar bu
+çıktıdan alınmıştır.
+
 ## Dosya yapısı
 
 ```
@@ -150,6 +166,7 @@ vergi_llm_test/
 ├── stats.py                # tam McNemar, Wilson GA
 ├── anahtarlar.env.example  # API anahtar şablonu (kopyalayıp doldurun)
 ├── scenarios/              # deney senaryoları (JSON) — genişletilecek şablonlar
+├── analiz/duyarlilik.py    # Makale 1 (revize) Bölüm 4 örnekleri + Bölüm 6.3 duyarlılık analizi
 └── results/                # JSONL sonuçlar ve raporlar
 ```
 
